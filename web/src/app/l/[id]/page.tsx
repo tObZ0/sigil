@@ -80,11 +80,11 @@ export default function LaunchPage() {
           <div className="facts">
             <div>
               <span>Minimum raise</span>
-              <b className="mono">{eth(l.minRaise)} ETH</b>
+              <b className="mono">{eth(l.minRaise)} HYPE</b>
             </div>
             <div>
-              <span>{l.phase === "sealing" ? "ETH under seal" : "Bids revealed"}</span>
-              <b className="mono">{l.phase === "sealing" ? `${eth(l.deposits)} ETH` : `${eth(l.raised)} ETH`}</b>
+              <span>{l.phase === "sealing" ? "HYPE under seal" : "Bids revealed"}</span>
+              <b className="mono">{l.phase === "sealing" ? `${eth(l.deposits)} HYPE` : `${eth(l.raised)} HYPE`}</b>
             </div>
             <div>
               <span>Bids</span>
@@ -101,13 +101,13 @@ export default function LaunchPage() {
               <b className="mono">{l.phase === "live" ? <Price value={poolPrice(l)} /> : "500M"}</b>
             </div>
             <div>
-              <span>{l.phase === "live" ? "Pool ETH" : "Pool"}</span>
+              <span>{l.phase === "live" ? "Pool HYPE" : "Pool"}</span>
               <b className="mono">{l.phase === "live" ? eth(l.ethReserve, 3) : "locked forever"}</b>
             </div>
           </div>
           {l.phase === "sealing" ? (
             <p className="hint" style={{ marginTop: 10 }}>
-              ETH under seal includes cover. Real bids stay hidden until each one is revealed.
+              HYPE under seal includes cover. Real bids stay hidden until each one is revealed.
             </p>
           ) : null}
 
@@ -211,11 +211,11 @@ function PhaseCard({ l, now, ended }: { l: Launch; now: number | null; ended: bo
     title = <>The seal is broken</>;
     body = (
       <b>
-        {eth(l.raised)} ETH raised
+        {eth(l.raised)} HYPE raised
       </b>
     );
   } else {
-    title = <>Didn&rsquo;t reach {eth(l.minRaise)} ETH</>;
+    title = <>Didn&rsquo;t reach {eth(l.minRaise)} HYPE</>;
     body = <b>Every bid returned</b>;
   }
   const phase = ended ? (l.phase === "sealing" ? "revealing" : "settling") : l.phase;
@@ -269,7 +269,7 @@ function ActivityTable({ activity, symbol }: { activity: Activity[]; symbol: str
             <tr>
               <th>What</th>
               <th>Who</th>
-              <th className="r">ETH</th>
+              <th className="r">HYPE</th>
               <th className="r">{symbol}</th>
               <th className="r">Tx</th>
             </tr>
@@ -344,10 +344,10 @@ function ActionPanel({ l, bid, ended, reload, onMoment }: { l: Launch; bid: Bid 
   return (
     <>
       {sealed && !bid!.claimed ? <ClaimCard l={l} bid={bid!} reload={reload} onMoment={onMoment} /> : null}
-      {l.phase === "live" ? <SwapCard l={l} reload={reload} /> : !sealed ? <Closed text="This launch was returned. Bidders can claim their ETH back." /> : null}
+      {l.phase === "live" ? <SwapCard l={l} reload={reload} /> : !sealed ? <Closed text="This launch was returned. Bidders can claim their HYPE back." /> : null}
       {sealed && bid!.claimed ? (
         <div className="card notice good" style={{ marginBottom: 16 }}>
-          {l.phase === "live" ? "Your tokens are claimed." : "Your ETH is back in your wallet."}
+          {l.phase === "live" ? "Your tokens are claimed." : "Your HYPE is back in your wallet."}
         </div>
       ) : null}
     </>
@@ -391,7 +391,7 @@ function SealForm({ l, reload, onMoment }: { l: Launch; reload: () => Promise<vo
       <div className="card">
         <h3>Sealed.</h3>
         <p className="muted" style={{ marginTop: 0 }}>
-          Your bid of <b>{eth(BigInt(ticket.amount))} ETH</b> is sealed inside a {eth(BigInt(ticket.deposit))} ETH deposit.
+          Your bid of <b>{eth(BigInt(ticket.amount))} HYPE</b> is sealed inside a {eth(BigInt(ticket.deposit))} HYPE deposit.
         </p>
         <div className="notice warn">
           <b>Download your reveal key now.</b> It holds the secret that opens your bid. This browser kept a copy, but if you
@@ -414,12 +414,12 @@ function SealForm({ l, reload, onMoment }: { l: Launch; reload: () => Promise<vo
         <label htmlFor="amt">Your real bid</label>
         <div className="input-row">
           <input id="amt" className="input mono" inputMode="decimal" placeholder="0.5" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))} />
-          <span>ETH</span>
+          <span>HYPE</span>
         </div>
       </div>
       <div className="field">
         <label>
-          Cover <small>extra ETH that hides your size, refunded at reveal</small>
+          Cover <small>extra HYPE that hides your size, refunded at reveal</small>
         </label>
         <div className="choice">
           {COVERS.map((c) => (
@@ -435,7 +435,7 @@ function SealForm({ l, reload, onMoment }: { l: Launch; reload: () => Promise<vo
               <i className="cov" style={{ width: `${(Number(coverWei) / Number(deposit)) * 100}%` }} />
             </div>
             <div className="hint mono">
-              Deposit {eth(deposit)} ETH = bid {eth(bidWei)} + cover {eth(coverWei)}
+              Deposit {eth(deposit)} HYPE = bid {eth(bidWei)} + cover {eth(coverWei)}
             </div>
           </>
         ) : null}
@@ -489,7 +489,7 @@ function SealForm({ l, reload, onMoment }: { l: Launch; reload: () => Promise<vo
               ticket: t,
               text: (
                 <p>
-                  A real bid of <b>{eth(bidWei)} ETH</b> inside a {eth(deposit)} ETH deposit. Nobody can read it until you
+                  A real bid of <b>{eth(bidWei)} HYPE</b> inside a {eth(deposit)} HYPE deposit. Nobody can read it until you
                   break the seal. Your reveal key just downloaded.
                 </p>
               ),
@@ -497,7 +497,7 @@ function SealForm({ l, reload, onMoment }: { l: Launch; reload: () => Promise<vo
           }
         }}
       >
-        {tx.busy ? tx.busy : `Seal ${bidWei > 0n ? eth(deposit) + " ETH" : "my bid"}`}
+        {tx.busy ? tx.busy : `Seal ${bidWei > 0n ? eth(deposit) + " HYPE" : "my bid"}`}
       </button>
       <TxStatus tx={tx} />
       <p className="hint">
@@ -514,7 +514,7 @@ function SealedReceipt({ l, bid }: { l: Launch; bid: Bid }) {
     <div className="card">
       <h3>Your bid is sealed</h3>
       <p className="muted" style={{ marginTop: 0 }}>
-        {eth(bid.deposit)} ETH deposited{t ? `, with a real bid of ${eth(BigInt(t.amount))} ETH` : ""}.
+        {eth(bid.deposit)} HYPE deposited{t ? `, with a real bid of ${eth(BigInt(t.amount))} HYPE` : ""}.
       </p>
       {t ? (
         <>
@@ -547,7 +547,7 @@ function RevealForm({ l, bid, reload, ready, onMoment }: { l: Launch; bid: Bid; 
       <div className="card notice good">
         <h3>Opened.</h3>
         <p style={{ margin: 0 }}>
-          Your bid of <b>{eth(bid.amount)} ETH</b> is in, and your cover of {eth(bid.deposit - bid.amount)} ETH came
+          Your bid of <b>{eth(bid.amount)} HYPE</b> is in, and your cover of {eth(bid.deposit - bid.amount)} HYPE came
           back. Tokens arrive when the launch settles.
         </p>
       </div>
@@ -564,7 +564,7 @@ function RevealForm({ l, bid, reload, ready, onMoment }: { l: Launch; bid: Bid; 
       {ticket ? (
         matches ? (
           <div className="notice good">
-            Reveal key found: bid <b>{eth(BigInt(ticket.amount))} ETH</b>, cover {eth(bid.deposit - BigInt(ticket.amount))} ETH.
+            Reveal key found: bid <b>{eth(BigInt(ticket.amount))} HYPE</b>, cover {eth(bid.deposit - BigInt(ticket.amount))} HYPE.
           </div>
         ) : (
           <div className="notice warn">The reveal key in this browser doesn&rsquo;t match this wallet&rsquo;s seal. Load the right file.</div>
@@ -615,7 +615,7 @@ function RevealForm({ l, bid, reload, ready, onMoment }: { l: Launch; bid: Bid; 
               kind: "opened",
               text: (
                 <p>
-                  Your <b>{eth(amount)} ETH</b> bid counts.{bid.deposit > amount ? <> The {eth(bid.deposit - amount)} ETH of cover is already back in your wallet.</> : null} Tokens arrive when the launch settles.
+                  Your <b>{eth(amount)} HYPE</b> bid counts.{bid.deposit > amount ? <> The {eth(bid.deposit - amount)} HYPE of cover is already back in your wallet.</> : null} Tokens arrive when the launch settles.
                 </p>
               ),
             });
@@ -638,8 +638,8 @@ function SettleCard({ l, reload }: { l: Launch; reload: () => Promise<void> }) {
       <h3>Settle the launch</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         {willFail
-          ? `Revealed bids came to ${eth(l.raised)} ETH, under the ${eth(l.minRaise)} ETH minimum. Settling returns every bid.`
-          : <>Revealed bids came to {eth(l.raised)} ETH. Settling opens the pool at <Price value={salePrice(l)} /> ETH per token and unlocks claims.</>}{" "}
+          ? `Revealed bids came to ${eth(l.raised)} HYPE, under the ${eth(l.minRaise)} HYPE minimum. Settling returns every bid.`
+          : <>Revealed bids came to {eth(l.raised)} HYPE. Settling opens the pool at <Price value={salePrice(l)} /> HYPE per token and unlocks claims.</>}{" "}
         Anyone can do it.
       </p>
       <button
@@ -665,9 +665,9 @@ function ClaimCard({ l, bid, reload, onMoment }: { l: Launch; bid: Bid; reload: 
   const w = useWallet();
   const tx = useTx();
   let what: string;
-  if (l.phase === "failed") what = `${eth(bid.revealed ? bid.amount : bid.deposit)} ETH back`;
+  if (l.phase === "failed") what = `${eth(bid.revealed ? bid.amount : bid.deposit)} HYPE back`;
   else if (bid.revealed) what = `${tokens((bid.amount * SALE_SUPPLY) / l.raised)} ${l.symbol}`;
-  else what = `${eth((bid.deposit * 9000n) / 10000n)} ETH back (bid never revealed, 10% kept)`;
+  else what = `${eth((bid.deposit * 9000n) / 10000n)} HYPE back (bid never revealed, 10% kept)`;
   return (
     <div className="card" style={{ marginBottom: 16 }}>
       <h3>Claim</h3>
@@ -734,7 +734,7 @@ function SwapCard({ l, reload }: { l: Launch; reload: () => Promise<void> }) {
     <div className="card">
       <h3>Trade</h3>
       <p className="hint" style={{ marginTop: 0 }}>
-        Locked pool · 1% fee · price <Price value={poolPrice(l)} /> ETH
+        Locked pool · 1% fee · price <Price value={poolPrice(l)} /> HYPE
       </p>
       <div className="tabs2">
         <button aria-pressed={side === "buy"} onClick={() => setSide("buy")}>
@@ -762,11 +762,11 @@ function SwapCard({ l, reload }: { l: Launch; reload: () => Promise<void> }) {
         </label>
         <div className="input-row">
           <input id="swap" className="input mono" inputMode="decimal" placeholder="0.1" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))} />
-          <span>{side === "buy" ? "ETH" : l.symbol}</span>
+          <span>{side === "buy" ? "HYPE" : l.symbol}</span>
         </div>
       </div>
       <div className="notice mono" style={{ fontSize: 14 }}>
-        You get ≈ {quote === null ? "—" : side === "buy" ? `${tokens(quote)} ${l.symbol}` : `${eth(quote)} ETH`}
+        You get ≈ {quote === null ? "—" : side === "buy" ? `${tokens(quote)} ${l.symbol}` : `${eth(quote)} HYPE`}
         <div className="hint">2% slippage limit</div>
       </div>
       <button
@@ -820,7 +820,7 @@ function CreatorFees({ l }: { l: Launch }) {
     <div className="card">
       <h3>Your creator fees</h3>
       <p className="muted" style={{ marginTop: 0 }}>
-        0.5% of the raise and half of every swap fee. Owed across all your launches: <b className="mono">{owed === null ? "—" : eth(owed)} ETH</b>
+        0.5% of the raise and half of every swap fee. Owed across all your launches: <b className="mono">{owed === null ? "—" : eth(owed)} HYPE</b>
       </p>
       <button
         className="btn ghost block"

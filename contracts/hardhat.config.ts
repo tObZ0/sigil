@@ -8,10 +8,14 @@ const config: HardhatUserConfig = {
   solidity: { version: "0.8.24", settings: { optimizer: { enabled: true, runs: 200 }, viaIR: true } },
   networks: {
     // Mine every 2s as well as on each tx, so the latest block's timestamp
-    // tracks real time the way it does on Robinhood Chain.
+    // tracks real time the way it does on a live chain.
     hardhat: { mining: { auto: true, interval: 2000 } },
     // Local chain for the site's dev mode: `npx hardhat node --port 8546`, then deploy:local.
     localhost: { url: "http://127.0.0.1:8546", chainId: 31337 },
+    // Elysium (Kinetiq, settles to HyperEVM; gas in HYPE). Chain ids checked against the RPC.
+    elysiumMainnet: { url: process.env.ELYSIUM_RPC_URL || "https://rpc.elysium.kinetiq.xyz", chainId: 99901, accounts },
+    elysiumTestnet: { url: process.env.ELYSIUM_TESTNET_RPC_URL || "https://testnet-rpc.elysium.kinetiq.xyz", chainId: 99801, accounts },
+    // Sigil v1 ran on Robinhood Chain; kept so that deployment stays readable.
     robinhoodTestnet: { url: process.env.TESTNET_RPC_URL || "https://rpc.testnet.chain.robinhood.com", chainId: 46630, accounts },
     robinhoodMainnet: { url: process.env.MAINNET_RPC_URL || "https://rpc.mainnet.chain.robinhood.com", chainId: 4663, accounts },
   },

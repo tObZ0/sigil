@@ -120,14 +120,14 @@ export function HeroVisual({ launches, now }: { launches: Launch[] | null; now: 
             <div className="feat-stats">
               {sealing ? (
                 <span>
-                  <b>{l.bidders}</b> bids sealed · <span className="redact">█████</span> ETH
+                  <b>{l.bidders}</b> bids sealed · <span className="redact">█████</span> HYPE
                 </span>
               ) : (
                 <span>
                   <b>
                     {l.reveals}/{l.bidders}
                   </b>{" "}
-                  opened · {eth(l.raised)} ETH so far
+                  opened · {eth(l.raised)} HYPE so far
                 </span>
               )}
             </div>
@@ -142,7 +142,7 @@ export function HeroVisual({ launches, now }: { launches: Launch[] | null; now: 
           <div className="feat-live">
             <div>
               <span className="feat-label">Raised at one fair price</span>
-              <b className="feat-big">{eth(l.raised)} ETH</b>
+              <b className="feat-big">{eth(l.raised)} HYPE</b>
             </div>
             <div>
               <span className="feat-label">Pool price vs sale</span>

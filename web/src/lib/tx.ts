@@ -12,7 +12,7 @@ const FRIENDLY: Record<string, string> = {
   AlreadyDone: "Already done.",
   Slippage: "The price moved past your limit. Try again.",
   BadParams: "Something in the form isn't allowed.",
-  TransferFailed: "The ETH transfer failed.",
+  TransferFailed: "The HYPE transfer failed.",
 };
 
 export function explain(e: unknown): string {

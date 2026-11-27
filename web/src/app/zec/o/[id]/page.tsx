@@ -58,9 +58,9 @@ function headline(o: ZecOrder, confirmed: bigint, pending: bigint, depth: number
     case "claimed":
       return { title: "Claimed. Sending it to you.", sub: "This takes a few seconds." };
     case "delivered":
-      return { title: "Delivered.", sub: o.tokens_out ? `${tokens(BigInt(o.tokens_out))} $${o.symbol} sent to your address, with ETH for gas.` : "Your tokens were sent to your address." };
+      return { title: "Delivered.", sub: o.tokens_out ? `${tokens(BigInt(o.tokens_out))} $${o.symbol} sent to your address, with HYPE for gas.` : "Your tokens were sent to your address." };
     case "refunded":
-      return { title: "The launch was returned.", sub: `Your bid came back: ${formatEth(BigInt(o.refund_wei ?? "0"))} ETH sent to your address.` };
+      return { title: "The launch was returned.", sub: `Your bid came back: ${formatEth(BigInt(o.refund_wei ?? "0"))} HYPE sent to your address.` };
     case "expired":
       return { title: "This quote ran out.", sub: "Nothing arrived in time. If you did send ZEC, it will still be found, and handled by hand." };
     case "attention":
@@ -150,17 +150,17 @@ export default async function ZecOrderPage({ params }: { params: Promise<{ id: s
               </tr>
               <tr>
                 <td>{o.final_bid_wei ? "Sealed bid" : "Bid"}</td>
-                <td className="r mono">{formatEth(bid)} ETH</td>
+                <td className="r mono">{formatEth(bid)} HYPE</td>
               </tr>
               {o.cover_wei ? (
                 <tr>
                   <td>Cover (Sigil&rsquo;s, returned at reveal)</td>
-                  <td className="r mono">{formatEth(BigInt(o.cover_wei))} ETH</td>
+                  <td className="r mono">{formatEth(BigInt(o.cover_wei))} HYPE</td>
                 </tr>
               ) : null}
               <tr>
                 <td>{o.priced_late ? "Rate when it landed" : "Locked rate"}</td>
-                <td className="r mono">1 ZEC = {formatUsd(o.zec_usd)} · 1 ETH = {formatUsd(o.eth_usd)}</td>
+                <td className="r mono">1 ZEC = {formatUsd(o.zec_usd)} · 1 HYPE = {formatUsd(o.eth_usd)}</td>
               </tr>
               <tr>
                 <td>Tokens go to</td>
@@ -175,7 +175,7 @@ export default async function ZecOrderPage({ params }: { params: Promise<{ id: s
               <TxLink hash={o.seal_tx} label="Sealed" />
               <TxLink hash={o.reveal_tx} label="Revealed" />
               <TxLink hash={o.deliver_tx} label="Tokens sent" />
-              <TxLink hash={o.refund_tx} label="ETH returned" />
+              <TxLink hash={o.refund_tx} label="HYPE returned" />
             </tbody>
           </table>
         </div>

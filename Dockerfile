@@ -13,9 +13,10 @@ RUN npm ci
 COPY web/ ./
 # NEXT_PUBLIC_* values are baked into the browser bundle, so they're build args.
 ARG NEXT_PUBLIC_RELAY_NETWORK=mainnet
-# Defaults: the SigilLaunchpad deployed on Robinhood Chain mainnet (contracts/deployments/robinhoodMainnet.json).
-ARG NEXT_PUBLIC_RELAY_ADDRESS=0x8F0BF4cF16B82e5A1C4835bd5A368a6FBe57E183
-ARG NEXT_PUBLIC_RELAY_FROM_BLOCK=96307576
+# The SigilLaunchpad on Elysium (contracts/deployments/elysiumMainnet.json). Fill in
+# after the deploy; the Robinhood one (0x8F0B…E183) must not be used on Elysium.
+ARG NEXT_PUBLIC_RELAY_ADDRESS=
+ARG NEXT_PUBLIC_RELAY_FROM_BLOCK=0
 ARG NEXT_PUBLIC_ONION_ADDRESS
 # The container runs the relayer, so ZEC bids are on.
 ARG NEXT_PUBLIC_ZEC=on

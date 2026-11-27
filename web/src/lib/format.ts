@@ -15,7 +15,7 @@ export function tokens(wei: bigint): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
 
-/** ETH per token, tiny numbers as 0.0₇123. */
+/** HYPE per token, tiny numbers as 0.0₇123. */
 export function price(n: number): string {
   if (!n) return "—";
   if (n >= 0.0001) return n.toPrecision(4);

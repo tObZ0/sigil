@@ -11,19 +11,19 @@ function line(w: Wire) {
     case "sealed":
       return (
         <>
-          <b>Sealed</b> {short(w.who)} sealed a bid on <u>${w.symbol}</u> · {eth(w.eth, 3)} ETH deposit
+          <b>Sealed</b> {short(w.who)} sealed a bid on <u>${w.symbol}</u> · {eth(w.eth, 3)} HYPE deposit
         </>
       );
     case "revealed":
       return (
         <>
-          <b>Revealed</b> {short(w.who)} revealed {eth(w.eth, 3)} ETH on <u>${w.symbol}</u>
+          <b>Revealed</b> {short(w.who)} revealed {eth(w.eth, 3)} HYPE on <u>${w.symbol}</u>
         </>
       );
     case "swap":
       return (
         <>
-          <b>{w.buy ? "Bought" : "Sold"}</b> {short(w.who)} {w.buy ? "bought" : "sold"} {tokens(w.tokens)} <u>${w.symbol}</u> for {eth(w.eth, 3)} ETH
+          <b>{w.buy ? "Bought" : "Sold"}</b> {short(w.who)} {w.buy ? "bought" : "sold"} {tokens(w.tokens)} <u>${w.symbol}</u> for {eth(w.eth, 3)} HYPE
         </>
       );
   }

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { LogoMark } from "@/components/logo";
 
-export const alt = "Sigil: sealed-bid token launches on Robinhood Chain";
+export const alt = "Sigil: sealed-bid token launches on Elysium";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           <span style={{ color: "#a1a1aa" }}>Price comes out fair.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#52525b", borderTop: "2px solid #ececf0", paddingTop: 28 }}>
-          <span>Sealed-bid token launches on Robinhood Chain</span>
+          <span>Sealed-bid token launches on Elysium</span>
           <span style={{ color: "#7c3aed" }}>One price for every bidder</span>
         </div>
       </div>

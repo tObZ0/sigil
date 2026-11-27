@@ -6,7 +6,7 @@ export function PriceChart({ l, activity }: { l: Launch; activity: Activity[] })
   const sale = Number(l.raised) / 5e26;
   const pts = [sale, ...activity.filter((a) => a.kind === "swap").map((a) => (a.kind === "swap" ? Number(a.ethReserve) / Number(a.tokenReserve) : 0))];
   if (pts.length < 2) {
-    return <div className="empty" style={{ padding: 28 }}>No trades yet. The pool opened at the sale price, <Price value={sale} /> ETH.</div>;
+    return <div className="empty" style={{ padding: 28 }}>No trades yet. The pool opened at the sale price, <Price value={sale} /> HYPE.</div>;
   }
   const W = 640;
   const H = 220;

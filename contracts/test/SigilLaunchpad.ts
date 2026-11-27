@@ -51,6 +51,8 @@ describe("SigilLaunchpad", () => {
     await expect(pad.connect(creator).createLaunch("", "X", "", HOUR, HOUR, E("1"), { value: E("0.0005") })).to.be.revertedWithCustomError(pad, "BadParams");
     await expect(pad.connect(creator).createLaunch("A", "B", "", 60, HOUR, E("1"), { value: E("0.0005") })).to.be.revertedWithCustomError(pad, "BadParams");
     await expect(pad.connect(creator).createLaunch("A", "B", "", HOUR, HOUR, E("1"), { value: 0 })).to.be.revertedWithCustomError(pad, "BadParams");
+    // Minimum raise floor is 0.25 (HYPE).
+    await expect(pad.connect(creator).createLaunch("A", "B", "", HOUR, HOUR, E("0.24"), { value: E("0.0005") })).to.be.revertedWithCustomError(pad, "BadParams");
   });
 
   it("full sealed launch: cover refunded, one price, pool opens at the sale price", async () => {
@@ -201,7 +203,7 @@ describe("SigilLaunchpad", () => {
   it("only the owner sets fees, within the cap", async () => {
     const { pad, alice } = await loadFixture(deploy);
     await expect(pad.connect(alice).setLaunchFee(0)).to.be.revertedWithCustomError(pad, "OwnableUnauthorizedAccount");
-    await expect(pad.setLaunchFee(E("0.02"))).to.be.revertedWithCustomError(pad, "BadParams");
+    await expect(pad.setLaunchFee(E("0.6"))).to.be.revertedWithCustomError(pad, "BadParams");
     await pad.setLaunchFee(0);
     expect(await pad.launchFee()).to.equal(0);
   });

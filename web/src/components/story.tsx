@@ -8,7 +8,7 @@ const STEPS: { n: string; title: string; body: string; seal: SealState; note: st
   {
     n: "01",
     title: "Seal",
-    body: "Lock ETH against a hash of your real bid. Add cover and even your deposit stops giving your size away. Nobody can read a bid: not snipers, not bundlers, not the dev.",
+    body: "Lock HYPE against a hash of your real bid. Add cover and even your deposit stops giving your size away. Nobody can read a bid: not snipers, not bundlers, not the dev.",
     seal: "intact",
     note: "Bids hidden",
     detail: "Only a hash goes on-chain",
@@ -24,10 +24,10 @@ const STEPS: { n: string; title: string; body: string; seal: SealState; note: st
   {
     n: "03",
     title: "Price",
-    body: "One price for everyone: ETH raised ÷ 500M tokens. Bigger bid, bigger share, same price, whether you sealed in the first block or the last.",
+    body: "One price for everyone: HYPE raised ÷ 500M tokens. Bigger bid, bigger share, same price, whether you sealed in the first block or the last.",
     seal: "open",
     note: "One price",
-    detail: "ETH raised ÷ 500M tokens",
+    detail: "HYPE raised ÷ 500M tokens",
   },
   {
     n: "04",

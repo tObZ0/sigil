@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ZEC_ON } from "@/lib/chain";
+import { chain, ZEC_ON } from "@/lib/chain";
 import { short } from "@/lib/format";
 import { LogoMark } from "./logo";
 import { useWallet } from "@/lib/wallet";
@@ -98,7 +98,7 @@ export function WalletButton() {
   if (w.account && w.wrongChain) {
     return (
       <button className="btn sm" onClick={() => w.switchChain()}>
-        Switch to Robinhood Chain
+        Switch to {chain.name}
       </button>
     );
   }

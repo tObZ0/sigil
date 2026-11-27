@@ -80,8 +80,8 @@ type RawLaunch = {
 const names = new Map<number, { name: string; symbol: string; meta: Meta; block: bigint }>();
 const createdAt = new Map<number, number>();
 
-// Robinhood Chain's RPC refuses log queries over 10M blocks (about 12 days of
-// chain), so anything reaching back to the deploy block goes in spans under that.
+// Public RPCs cap log queries (Robinhood Chain's at 10M blocks; Elysium makes
+// ~8 blocks a second), so anything reaching back to the deploy block goes in spans.
 const SPAN = 9_000_000n;
 function spans(from: bigint, to: bigint): [bigint, bigint][] {
   const out: [bigint, bigint][] = [];
@@ -255,7 +255,7 @@ export async function fetchWire(limit = 24): Promise<Wire[]> {
   return [];
 }
 
-/** ETH per whole token, as a float for display. */
+/** HYPE per whole token, as a float for display. */
 export function salePrice(l: Launch): number {
   if (l.raised === 0n) return 0;
   return Number(l.raised) / Number(SALE_SUPPLY);

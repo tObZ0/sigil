@@ -1,6 +1,8 @@
 import { cfg } from "./config";
 import { bpsDiff, toMicroUsd, type Rate } from "./money";
 
+// The pair is ZEC and HYPE (the native coin on Elysium; "eth" below means
+// that native coin, a name kept from the Robinhood Chain version).
 // Three independent sources. A quote needs at least two of them to answer
 // and to agree; we then use the median. One bad feed can't set the price,
 // and if the market is moving too fast to agree on one, we stop quoting.
@@ -23,7 +25,7 @@ const sources: Source[] = [
         const ticker = Object.values(body.result ?? {})[0] as { c?: [string] } | undefined;
         return Number(ticker?.c?.[0]);
       };
-      const [zec, eth] = await Promise.all([last("ZECUSD"), last("ETHUSD")]);
+      const [zec, eth] = await Promise.all([last("ZECUSD"), last("HYPEUSD")]);
       return { zec, eth };
     },
   },
@@ -32,15 +34,15 @@ const sources: Source[] = [
     async fetch() {
       const spot = async (pair: string) =>
         Number((await json(`https://api.coinbase.com/v2/prices/${pair}/spot`)).data?.amount);
-      const [zec, eth] = await Promise.all([spot("ZEC-USD"), spot("ETH-USD")]);
+      const [zec, eth] = await Promise.all([spot("ZEC-USD"), spot("HYPE-USD")]);
       return { zec, eth };
     },
   },
   {
     name: "coingecko",
     async fetch() {
-      const body = await json("https://api.coingecko.com/api/v3/simple/price?ids=zcash,ethereum&vs_currencies=usd");
-      return { zec: Number(body.zcash?.usd), eth: Number(body.ethereum?.usd) };
+      const body = await json("https://api.coingecko.com/api/v3/simple/price?ids=zcash,hyperliquid&vs_currencies=usd");
+      return { zec: Number(body.zcash?.usd), eth: Number(body.hyperliquid?.usd) };
     },
   },
 ];

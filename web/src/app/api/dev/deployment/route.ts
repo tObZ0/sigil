@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const NETWORKS: Record<string, number> = { robinhoodMainnet: 4663, localhost: 31337 };
+const NETWORKS: Record<string, number> = { elysiumMainnet: 99901, robinhoodMainnet: 4663, localhost: 31337 };
 
 /** Dev only: saves a deploy made from /deploy to contracts/deployments/<network>.json, like scripts/deploy.ts does. */
 export async function POST(req: Request) {

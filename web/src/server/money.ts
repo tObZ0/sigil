@@ -55,7 +55,7 @@ export interface Rate {
   ethUsd: bigint; // micro-USD
 }
 
-/** Gross ETH value of `zat` at `rate`, before any fee. */
+/** Gross HYPE value of `zat` at `rate`, before any fee. */
 export function zatToWei(zat: bigint, rate: Rate): bigint {
   return (zat * rate.zecUsd * WEI_PER_ETH) / (ZAT_PER_ZEC * rate.ethUsd);
 }

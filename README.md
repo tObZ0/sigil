@@ -1,7 +1,7 @@
 # Sigil
 
-Sealed launches on Robinhood Chain. Every launch opens with a sealed window:
-buyers lock ETH against a hash of their real bid (plus optional "cover" so the
+Sealed launches on Elysium (Kinetiq's L2 on HyperEVM; gas and bids in HYPE). Every launch opens with a sealed window:
+buyers lock HYPE against a hash of their real bid (plus optional "cover" so the
 deposit doesn't give the size away). Then every envelope opens, cover is
 refunded, and everyone buys at one price. The raise seeds a pool that's locked
 forever and opens at the sale price. No snipers, no bundles, no team allocation.
@@ -23,15 +23,15 @@ Dockerfile  tor + site + worker + scanner in one container (Railway)
 | | |
 |---|---|
 | Supply | 1,000,000,000. 500M sold in the sealed sale; the pool gets what it needs of the rest, the remainder is burned |
-| Price | revealed ETH ÷ 500M, the same for every bidder |
+| Price | revealed HYPE ÷ 500M, the same for every bidder |
 | Fees | 1% platform + 0.5% creator on the raise; 1% on swaps, split creator/platform |
 | Unrevealed bid | 10% to the pool if the launch goes live; full refund if it fails |
-| Minimum raise | set per launch (≥ 0.01 ETH); below it, every bid is refunded |
+| Minimum raise | set per launch (≥ 0.25 HYPE); below it, every bid is refunded |
 | Windows | seal 10 min – 7 days, reveal 10 min – 2 days |
 
 ## Bidding with shielded ZEC
 
-1. On `/zec` the bidder picks a launch, a bid in ETH and the Robinhood Chain
+1. On `/zec` the bidder picks a launch, a bid in HYPE and the Elysium
    address the tokens should go to. They get a one-time shielded address and
    a ZEC amount at a locked rate (median of Kraken, Coinbase and CoinGecko).
 2. `relay-scanner` sees the payment with the viewing key; after 3
@@ -42,8 +42,8 @@ Dockerfile  tor + site + worker + scanner in one container (Railway)
    and gas, and seals the bid.
 4. When the seal breaks the worker reveals it (a ZEC bidder can't miss the
    reveal), settles the launch if nobody has, and claims.
-5. Live launch: tokens plus a little ETH for gas go to the bidder's address.
-   Returned launch: the bid comes back to that address as ETH. Leftover cover
+5. Live launch: tokens plus a little HYPE for gas go to the bidder's address.
+   Returned launch: the bid comes back to that address as HYPE. Leftover cover
    and gas go back to the float.
 
 The pages work with JavaScript off (Tor Browser at "Safest"): plain forms and
@@ -79,13 +79,17 @@ npm run dev:pay -- <order-id>           # pretend the ZEC arrived
 npm test                                # quote math + commitment tests
 ```
 
-## Deploy to Robinhood Chain mainnet
+## Deploy to Elysium mainnet
+
+The easy way: `cd web && npm run dev`, open `localhost:3000/deploy`, connect
+your wallet and sign. No private key in a file. Or with Hardhat:
+
 
 1. `contracts/.env`: `DEPLOYER_PRIVATE_KEY` (a fresh deployer with a little
-   ETH), `FEE_RECIPIENT`, optionally `LAUNCH_FEE_ETH` (default 0.0005).
-2. `npx hardhat run scripts/deploy.ts --network robinhoodMainnet` writes
-   `deployments/robinhoodMainnet.json`.
-3. Verify: `npx hardhat verify --network robinhoodMainnet <address> <feeRecipient> <launchFeeWei>`.
+   HYPE), `FEE_RECIPIENT`, optionally `LAUNCH_FEE_ETH` (default 0.015 HYPE).
+2. `npx hardhat run scripts/deploy.ts --network elysiumMainnet` writes
+   `deployments/elysiumMainnet.json`.
+3. Verify the source on Sourcify (see git history for the v2 submit script).
 4. Site build variables: `NEXT_PUBLIC_RELAY_NETWORK=mainnet`,
    `NEXT_PUBLIC_RELAY_ADDRESS`, `NEXT_PUBLIC_RELAY_FROM_BLOCK` (the deploy block).
 
@@ -96,7 +100,7 @@ npm test                                # quote math + commitment tests
    - Zcash: a new wallet just for Sigil. Export its unified full viewing key
      (`uview1…`) and note the block height it was created at. The seed never
      goes near the server.
-   - Robinhood Chain: a new hot wallet holding only the float you're willing
+   - Elysium: a new hot wallet holding only the float you're willing
      to have online, and 32 random bytes for `ORDER_KEY_SEED` (back it up).
 2. **Railway:** new project from this repo (it uses the `Dockerfile`), add
    Postgres. Build variables: the `NEXT_PUBLIC_*` values above plus
@@ -107,3 +111,8 @@ npm test                                # quote math + commitment tests
    set `BIND_ADDRESS=0.0.0.0` to serve the host's public URL too. The log prints `entrypoint: onion at <address>`.
 
 The contract hasn't been audited. Start with small launches.
+
+## History
+
+Sigil v1 ran on Robinhood Chain: SigilLaunchpad `0x8F0BF4cF16B82e5A1C4835bd5A368a6FBe57E183`
+(block 96307576, `contracts/deployments/robinhoodMainnet.json`).
