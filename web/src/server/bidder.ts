@@ -52,7 +52,7 @@ async function attention(order: ZecOrder, note: string) {
   await set(order, { note }, "attention");
 }
 
-/** Cost of one plain ETH transfer, with headroom. */
+/** Cost of one plain HYPE transfer, with headroom. */
 async function transferCost(): Promise<bigint> {
   const price = await publicClient.getGasPrice();
   return price * 21_000n * 2n;
@@ -87,7 +87,7 @@ async function step(order: ZecOrder): Promise<void> {
       const float = await publicClient.getBalance({ address: hot.address });
       if (float - r.reserve < need) {
         // Not an error: the order waits for the float to be topped up.
-        if (!order.note?.startsWith("Waiting")) await set(order, { note: `Waiting for Sigil's float: needs ${formatEth(need)} ETH.` });
+        if (!order.note?.startsWith("Waiting")) await set(order, { note: `Waiting for Sigil's float: needs ${formatEth(need)} HYPE.` });
         return;
       }
       const salt = toHex(crypto.getRandomValues(new Uint8Array(32)));

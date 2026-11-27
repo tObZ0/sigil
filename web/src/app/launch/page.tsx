@@ -61,7 +61,7 @@ export default function CreatePage() {
   const problems = [
     !name.trim() && "Give it a name.",
     !symbol && "Give it a ticker.",
-    minWei < parseEther("0.01") && "The minimum raise is at least 0.01 ETH.",
+    minWei < parseEther("0.25") && "The minimum raise is at least 0.25 HYPE.",
   ].filter(Boolean) as string[];
 
   const preview: Launch = {
@@ -236,7 +236,7 @@ export default function CreatePage() {
             </label>
             <div className="input-row" style={{ maxWidth: 260 }}>
               <input id="min" className="input mono" inputMode="decimal" value={minRaise} onChange={(e) => setMinRaise(e.target.value.replace(/[^0-9.]/g, ""))} />
-              <span>ETH</span>
+              <span>HYPE</span>
             </div>
           </div>
 
@@ -249,7 +249,7 @@ export default function CreatePage() {
             </button>
           ) : (
             <button className="btn block" disabled={problems.length > 0 || !!busy || fee === null} onClick={submit}>
-              {busy ?? `Seal the launch${fee ? ` · ${eth(fee)} ETH fee` : ""}`}
+              {busy ?? `Seal the launch${fee ? ` · ${eth(fee)} HYPE fee` : ""}`}
             </button>
           )}
           {problems.length && (name || symbol) ? <p className="hint">{problems.join(" ")}</p> : null}
@@ -267,7 +267,7 @@ export default function CreatePage() {
             <ol style={{ paddingLeft: 18, margin: "8px 0 0", color: "var(--ink-2)", display: "grid", gap: 6 }}>
               <li>Bids are sealed for {duration(seal)}.</li>
               <li>Bidders reveal over {duration(reveal)}.</li>
-              <li>Under {minRaise || "0"} ETH raised: every bid is returned.</li>
+              <li>Under {minRaise || "0"} HYPE raised: every bid is returned.</li>
               <li>Otherwise 500M tokens go to bidders at one price, and the raise seeds a locked pool.</li>
               <li>You earn 0.5% of the raise and half of every 1% swap fee, forever.</li>
             </ol>

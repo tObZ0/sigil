@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import { createPublicClient, createWalletClient, custom, http, numberToHex, parseEther, type Address, type Chain, type EIP1193Provider } from "viem";
-import { IS_LOCAL, localChain, robinhood } from "@/lib/chain";
+import { elysium, IS_LOCAL, localChain } from "@/lib/chain";
 import { LAUNCHPAD_BYTECODE, LAUNCHPAD_CONSTRUCTOR } from "@/lib/deploy-bytecode";
 import { eth } from "@/lib/format";
 import { explain } from "@/lib/tx";
 import { useWallet } from "@/lib/wallet";
 
-const LAUNCH_FEE = parseEther("0.0005");
+// About $1 at HYPE ~$65; the contract caps it at 0.5 HYPE.
+const LAUNCH_FEE = parseEther("0.015");
 
-type Target = { key: "robinhoodMainnet" | "localhost"; chain: Chain };
-const TARGETS: Target[] = [{ key: "robinhoodMainnet", chain: robinhood }, ...(IS_LOCAL ? [{ key: "localhost" as const, chain: localChain }] : [])];
+type Target = { key: "elysiumMainnet" | "localhost"; chain: Chain };
+const TARGETS: Target[] = [{ key: "elysiumMainnet", chain: elysium }, ...(IS_LOCAL ? [{ key: "localhost" as const, chain: localChain }] : [])];
 
 type Done = { address: Address; block: number; tx: `0x${string}`; saved: string | null };
 
@@ -150,11 +151,11 @@ export function Deployer() {
             </tr>
             <tr>
               <td>Balance</td>
-              <td className="r mono">{balance === null ? "—" : `${eth(balance)} ETH`}</td>
+              <td className="r mono">{balance === null ? "—" : `${eth(balance)} HYPE`}</td>
             </tr>
             <tr>
               <td>Launch fee</td>
-              <td className="r mono">{eth(LAUNCH_FEE)} ETH</td>
+              <td className="r mono">{eth(LAUNCH_FEE)} HYPE</td>
             </tr>
           </tbody>
         </table>

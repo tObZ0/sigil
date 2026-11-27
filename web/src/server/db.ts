@@ -18,7 +18,7 @@ export function db(): Sql {
 
 // Orders and payments meet at `slot`: the diversifier index of the order's
 // Zcash deposit address, and also the index of the order's bidding wallet on
-// Robinhood Chain. Slots start at a million so they never collide with the
+// Elysium. Slots start at a million so they never collide with the
 // low indices a wallet app sharing the same key hands out on its own.
 const schema = `
 create sequence if not exists zec_slot start 1000000;
@@ -109,12 +109,12 @@ export type OrderStatus =
   | "confirming" // ZEC seen, not deep enough yet
   | "paid" // ready to bid (or waiting for Sigil's float)
   | "funding" // bidding wallet being funded
-  | "funded" // bidding wallet has the ETH
+  | "funded" // bidding wallet has the HYPE
   | "sealed" // bid sealed on-chain
   | "revealed" // bid revealed, cover back
   | "claimed" // tokens (or the returned bid) in the bidding wallet
   | "delivered" // tokens sent to the bidder's address
-  | "refunded" // launch was returned; ETH sent to the bidder's address
+  | "refunded" // launch was returned; HYPE sent to the bidder's address
   | "expired" // nothing arrived in time
   | "attention"; // a person has to look: late payment, missed window, failed tx
 

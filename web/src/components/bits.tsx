@@ -32,7 +32,7 @@ export function StatusPill({ phase }: { phase: Phase }) {
 }
 
 /**
- * A price in ETH. Tiny prices keep their zero count as a real subscript
+ * A price in HYPE. Tiny prices keep their zero count as a real subscript
  * element: the Unicode subscript digits render full size in some fonts, and
  * 0.0₈4 must never read as 0.084.
  */
@@ -42,7 +42,7 @@ export function Price({ value }: { value: number }) {
   if (!m) return <>{s}</>;
   const zeros = Array.from(m[1]!, (c) => c.charCodeAt(0) - 0x2080).join("");
   return (
-    <span title={`${value.toExponential(3)} ETH`}>
+    <span title={`${value.toExponential(3)} HYPE`}>
       0.0<sub style={{ fontSize: "0.6em", verticalAlign: "-0.15em" }}>{zeros}</sub>
       {m[2]}
     </span>
@@ -66,11 +66,11 @@ function headline(l: Launch, now: number | null): { a: string; b: string; c: str
     case "revealing":
       return { a: "Reveal closes in", b: left(l.revealEnd), c: "Opened", d: `${l.reveals} of ${l.bidders}` };
     case "settling":
-      return { a: "Raised", b: `${eth(l.raised)} ETH`, c: "Status", d: "Ready to settle" };
+      return { a: "Raised", b: `${eth(l.raised)} HYPE`, c: "Status", d: "Ready to settle" };
     case "live":
-      return { a: "Raised", b: `${eth(l.raised)} ETH`, c: "Pool", d: `${eth(l.ethReserve, 2)} ETH` };
+      return { a: "Raised", b: `${eth(l.raised)} HYPE`, c: "Pool", d: `${eth(l.ethReserve, 2)} HYPE` };
     case "failed":
-      return { a: "Raised", b: `${eth(l.raised)} ETH`, c: "Needed", d: `${eth(l.minRaise)} ETH` };
+      return { a: "Raised", b: `${eth(l.raised)} HYPE`, c: "Needed", d: `${eth(l.minRaise)} HYPE` };
   }
 }
 

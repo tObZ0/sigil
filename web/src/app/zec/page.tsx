@@ -65,17 +65,17 @@ export default async function ZecPage({ searchParams }: { searchParams: Promise<
           </div>
           <div className="field">
             <label htmlFor="bid">
-              Your bid <small>the ETH that goes into the sealed bid</small>
+              Your bid <small>the HYPE that goes into the sealed bid</small>
             </label>
             <div className="input-row">
               <input id="bid" name="bid" className="input mono" inputMode="decimal" placeholder="0.25" defaultValue={f.bid} autoComplete="off" />
-              <span>ETH</span>
+              <span>HYPE</span>
             </div>
             {errors.bid ? <span className="err">{errors.bid}</span> : null}
           </div>
           <div className="field">
             <label htmlFor="dest">
-              Your Robinhood Chain address <small>where the tokens go; use a fresh one</small>
+              Your Elysium address <small>where the tokens go; use a fresh one</small>
             </label>
             <input id="dest" name="dest" className="input mono" placeholder="0x…" defaultValue={f.dest} autoComplete="off" spellCheck={false} />
             {errors.dest ? <span className="err">{errors.dest}</span> : null}
@@ -101,7 +101,7 @@ export default async function ZecPage({ searchParams }: { searchParams: Promise<
             <li>You get a shielded address made for this bid alone, and a locked ZEC price.</li>
             <li>When your ZEC confirms, Sigil funds a fresh bidding wallet and seals your bid, with extra cover so its size stays hidden.</li>
             <li>When the seal breaks, Sigil reveals it for you. You can&rsquo;t miss the reveal.</li>
-            <li>Your tokens go to your address, with a little ETH for gas. If the launch is returned, your bid comes back to that address as ETH.</li>
+            <li>Your tokens go to your address, with a little HYPE for gas. If the launch is returned, your bid comes back to that address as HYPE.</li>
           </ol>
           <table>
             <tbody>
@@ -111,16 +111,16 @@ export default async function ZecPage({ searchParams }: { searchParams: Promise<
               </tr>
               <tr>
                 <td>Gas for the bidding wallet</td>
-                <td className="r">{formatEth(r.bidderGas)} ETH</td>
+                <td className="r">{formatEth(r.bidderGas)} HYPE</td>
               </tr>
               <tr>
-                <td>ETH sent with your tokens</td>
-                <td className="r">{formatEth(r.drip)} ETH</td>
+                <td>HYPE sent with your tokens</td>
+                <td className="r">{formatEth(r.drip)} HYPE</td>
               </tr>
               <tr>
                 <td>Bid size</td>
                 <td className="r">
-                  {formatEth(o.minBid)} to {formatEth(o.maxBid)} ETH
+                  {formatEth(o.minBid)} to {formatEth(o.maxBid)} HYPE
                 </td>
               </tr>
               <tr>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3800"),
   openGraph: { siteName: "Sigil", type: "website" },
   twitter: { card: "summary_large_image" },
-  title: { default: "Sigil · sealed launches on Robinhood Chain", template: "%s · Sigil" },
+  title: { default: "Sigil · sealed launches on Elysium", template: "%s · Sigil" },
   description:
     "Launch a token where every bid is sealed. No snipers, no bundles, no front-running: bids open together and everyone pays one fair price.",
 };
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <WalletProvider>
-          {IS_LOCAL ? <div className="devbar">LOCAL CHAIN · test ETH only · {RELAY_ADDRESS.slice(0, 10)}…</div> : null}
+          {IS_LOCAL ? <div className="devbar">LOCAL CHAIN · test HYPE only · {RELAY_ADDRESS.slice(0, 10)}…</div> : null}
           <Header />
           <Tape />
           <main className="shell">{children}</main>
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     <LogoMark variant="sigil" size={22} />
                     <b>Sigil</b>
                   </Link>
-                  <p>Sealed-bid token launches on Robinhood Chain.</p>
+                  <p>Sealed-bid token launches on Elysium.</p>
                   {X_URL || TG_URL ? (
                     <div className="foot-social">
                       {X_URL ? (
@@ -93,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               ) : null}
               <p>
                 © {new Date().getFullYear()} Sigil. Tokens launched here can lose all their value; nothing on this site is
-                investment advice. Sigil is not affiliated with Robinhood Markets, Inc.
+                investment advice. Sigil is independent and not affiliated with Kinetiq or Hyperliquid.
               </p>
             </div>
           </footer>

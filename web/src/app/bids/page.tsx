@@ -19,8 +19,8 @@ function todo(r: Row): string {
   if (l.phase === "sealing") return "Sealed. Wait for the seal to break.";
   if (l.phase === "revealing") return b.revealed ? "Opened. Waiting for settlement." : "Reveal now, before the window closes.";
   if (l.phase === "settling") return "Ready to settle.";
-  if (b.claimed) return l.phase === "live" ? "Tokens claimed." : "ETH returned.";
-  return l.phase === "live" ? "Claim your tokens." : "Claim your ETH back.";
+  if (b.claimed) return l.phase === "live" ? "Tokens claimed." : "HYPE returned.";
+  return l.phase === "live" ? "Claim your tokens." : "Claim your HYPE back.";
 }
 
 export default function BidsPage() {
@@ -96,7 +96,7 @@ export default function BidsPage() {
                   {r.l ? <span className="pill">{PHASE_LABEL[r.l.phase]}</span> : null}
                 </div>
                 <div className="hint mono" style={{ marginTop: 6 }}>
-                  bid {eth(BigInt(r.t.amount))} ETH · deposit {eth(BigInt(r.t.deposit))} ETH · from {r.t.bidder.slice(0, 8)}…
+                  bid {eth(BigInt(r.t.amount))} HYPE · deposit {eth(BigInt(r.t.deposit))} HYPE · from {r.t.bidder.slice(0, 8)}…
                 </div>
                 <div style={{ marginTop: 4, fontWeight: 600, color: "var(--brand)" }}>{todo(r)}</div>
               </div>

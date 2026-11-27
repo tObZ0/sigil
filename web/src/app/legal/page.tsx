@@ -26,7 +26,7 @@ export default function LegalPage() {
       <div className="prose">
         <h2 id="terms">Terms of use</h2>
         <p>
-          This site is an interface to smart contracts on Robinhood Chain. Launches, bids, reveals and trades are
+          This site is an interface to smart contracts on Elysium. Launches, bids, reveals and trades are
           transactions you sign and send yourself; the contracts run them exactly as written and nobody, including the
           people who run this site, can reverse them.
         </p>

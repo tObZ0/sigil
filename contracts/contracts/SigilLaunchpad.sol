@@ -8,11 +8,11 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {SigilToken} from "./SigilToken.sol";
 
 /// @title Sigil: sealed launches.
-/// @notice Every launch opens with a sealed window. Buyers lock ETH against a
+/// @notice Every launch opens with a sealed window. Buyers lock HYPE against a
 /// hash of their real bid, so nobody (snipers, bots, the creator) can read bid
 /// sizes; a deposit can carry extra "cover" to hide even its own size. Then
 /// bids are revealed, cover is refunded, and everyone fills pro rata at one
-/// price: raised ETH / sale supply. The raise (less fees) seeds a pool that is
+/// price: raised HYPE / sale supply. The raise (less fees) seeds a pool that is
 /// locked forever and opens at that same price. Unsold-side tokens are burned.
 ///
 /// Lifecycle, per launch: Sealing -> Revealing -> (settle) -> Live | Failed.
@@ -25,7 +25,7 @@ contract SigilLaunchpad is Ownable, ReentrancyGuard {
     /// Taken from the raise at settlement.
     uint256 public constant PLATFORM_RAISE_BPS = 100; // 1%
     uint256 public constant CREATOR_RAISE_BPS = 50; // 0.5%
-    /// Taken from the ETH side of every pool swap, split platform/creator.
+    /// Taken from the HYPE side of every pool swap, split platform/creator.
     uint256 public constant SWAP_FEE_BPS = 100; // 1%
     /// Kept from a sealed deposit that is never revealed, if the launch goes live.
     uint256 public constant NO_REVEAL_PENALTY_BPS = 1_000; // 10%
@@ -33,9 +33,11 @@ contract SigilLaunchpad is Ownable, ReentrancyGuard {
     uint256 public constant MAX_SEAL = 7 days;
     uint256 public constant MIN_REVEAL = 10 minutes;
     uint256 public constant MAX_REVEAL = 2 days;
-    uint256 public constant MIN_RAISE_FLOOR = 0.01 ether;
+    // Amounts are in the chain's native coin: HYPE on Elysium ("ether" here is just 1e18).
+    // Floors sized for HYPE at roughly $65: a 0.25 HYPE minimum raise, a 0.5 HYPE fee cap.
+    uint256 public constant MIN_RAISE_FLOOR = 0.25 ether;
     uint256 public constant MAX_META_BYTES = 24_000;
-    uint256 public constant MAX_LAUNCH_FEE = 0.01 ether;
+    uint256 public constant MAX_LAUNCH_FEE = 0.5 ether;
     address public constant DEAD = 0x000000000000000000000000000000000000dEaD;
 
     enum Phase {
@@ -52,7 +54,7 @@ contract SigilLaunchpad is Ownable, ReentrancyGuard {
         uint64 sealEnd;
         uint64 revealEnd;
         uint256 minRaise;
-        uint256 deposits; // all ETH ever sealed
+        uint256 deposits; // all HYPE ever sealed
         uint256 revealedDeposits; // deposits of bidders who revealed
         uint256 raised; // sum of revealed bids
         uint32 bidders;
@@ -75,7 +77,7 @@ contract SigilLaunchpad is Ownable, ReentrancyGuard {
     address public feeRecipient;
     Launch[] private _launches;
     mapping(uint256 => mapping(address => Bid)) private _bids;
-    /// ETH owed to creators and the platform, withdrawn with withdraw().
+    /// HYPE owed to creators and the platform, withdrawn with withdraw().
     mapping(address => uint256) public owed;
 
     event LaunchCreated(
@@ -227,7 +229,7 @@ contract SigilLaunchpad is Ownable, ReentrancyGuard {
         emit Settled(id, false, l.raised, poolEth, poolTokens, burned);
     }
 
-    /// @notice Collect tokens (live launch) or ETH (failed launch, or a bid
+    /// @notice Collect tokens (live launch) or HYPE (failed launch, or a bid
     /// never revealed).
     function claim(uint256 id) external nonReentrant {
         Launch storage l = _launch(id);

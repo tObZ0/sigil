@@ -3,7 +3,7 @@ import Link from "next/link";
 const STEPS = [
   {
     title: "Get a quote",
-    body: "Pick a launch, a bid in ETH and the address the tokens go to. The ZEC rate is locked for 30 minutes at the median of Kraken, Coinbase and CoinGecko.",
+    body: "Pick a launch, a bid in HYPE and the address the tokens go to. The ZEC rate is locked for 30 minutes at the median of Kraken, Coinbase and CoinGecko.",
   },
   {
     title: "Pay in shielded ZEC",
@@ -15,7 +15,7 @@ const STEPS = [
   },
   {
     title: "Reveal and delivery",
-    body: "Sigil reveals the bid for you when the window closes. Tokens go to your address, or the bid comes back as ETH if the launch is returned.",
+    body: "Sigil reveals the bid for you when the window closes. Tokens go to your address, or the bid comes back as HYPE if the launch is returned.",
   },
 ];
 
@@ -39,7 +39,7 @@ export function ZecFeature() {
           <span className="zf-soft">No wallet to connect.</span>
         </h2>
         <p>
-          Pay a sealed bid in shielded ZEC and Sigil places it on Robinhood Chain from a wallet of its own. The bid on
+          Pay a sealed bid in shielded ZEC and Sigil places it on Elysium from a wallet of its own. The bid on
           chain isn&rsquo;t linked to the person who paid for it.
         </p>
         <p className="zf-fine">

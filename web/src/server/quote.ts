@@ -3,19 +3,19 @@ import { WEI_PER_ETH, ZAT_PER_ZEC, zatToWei, type Rate } from "./money";
 /*
  * What a ZEC bidder pays and gets. Pure functions, so the tests can pin them.
  *
- * A ZEC bid has to cover four things in ETH on Robinhood Chain:
+ * A ZEC bid has to cover four things in HYPE on Elysium:
  *   bid    the sealed bid itself
  *   fee    Sigil's cut, a share of the bid
  *   gas    for the bidding wallet: seal, reveal, claim, deliver
- *   drip   ETH sent to the bidder with their tokens, so they can move them
- * Cover is Sigil's own ETH, lent for the sealed window and returned at reveal.
+ *   drip   HYPE sent to the bidder with their tokens, so they can move them
+ * Cover is Sigil's own HYPE, lent for the sealed window and returned at reveal.
  */
 
 export type Costs = { feeBps: number; gas: bigint; drip: bigint };
 
 export type Quote = { bid: bigint; fee: bigint; gas: bigint; drip: bigint; totalWei: bigint; zat: bigint };
 
-/** ETH → zatoshis at `rate`, rounded up so the payment always covers the cost. */
+/** HYPE → zatoshis at `rate`, rounded up so the payment always covers the cost. */
 export function weiToZat(wei: bigint, rate: Rate): bigint {
   const num = wei * rate.ethUsd * ZAT_PER_ZEC;
   const den = rate.zecUsd * WEI_PER_ETH;

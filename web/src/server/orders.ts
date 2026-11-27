@@ -34,12 +34,12 @@ export async function openOrder(f: OrderForm): Promise<{ ok: true; id: string } 
   try {
     bid = parseEther(f.bid.trim() as `${number}`);
   } catch {
-    errors.bid = "Enter a bid in ETH, like 0.25.";
+    errors.bid = "Enter a bid in HYPE, like 2.";
   }
-  if (!errors.bid && (bid < o.minBid || bid > o.maxBid)) errors.bid = `Bids are ${formatEth(o.minBid)} to ${formatEth(o.maxBid)} ETH.`;
+  if (!errors.bid && (bid < o.minBid || bid > o.maxBid)) errors.bid = `Bids are ${formatEth(o.minBid)} to ${formatEth(o.maxBid)} HYPE.`;
 
   const dest = f.dest.trim();
-  if (!isAddress(dest, { strict: false })) errors.dest = "That isn't a Robinhood Chain address (0x and 40 characters).";
+  if (!isAddress(dest, { strict: false })) errors.dest = "That isn't an Elysium address (0x and 40 characters).";
   else {
     const code = await publicClient.getCode({ address: getAddress(dest) }).catch(() => undefined);
     if (code && code !== "0x" && !code.startsWith("0xef0100")) errors.dest = "That's a contract. Use a wallet address you hold the key to.";
@@ -188,7 +188,7 @@ export async function reconcile(tip: bigint | null): Promise<void> {
       settled = confirmed;
       if (!split || split.bid < cfg().orders.minBid) {
         next = "attention";
-        note = `Received ${formatZec(confirmed)} ZEC, too little for a ${formatEth(cfg().orders.minBid)} ETH bid after costs. Refund it.`;
+        note = `Received ${formatZec(confirmed)} ZEC, too little for a ${formatEth(cfg().orders.minBid)} HYPE bid after costs. Refund it.`;
       } else {
         next = "paid";
         bid = split.bid;

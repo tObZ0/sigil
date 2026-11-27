@@ -52,7 +52,7 @@ export default function Home() {
             <span className="soft">Price comes out fair.</span>
           </h1>
           <p className="lede">
-            A token launchpad on Robinhood Chain where bids stay hidden until the window closes. Every bid is revealed
+            A token launchpad on Elysium where bids stay hidden until the window closes. Every bid is revealed
             together and everyone pays the same price, so there is nothing to snipe.
           </p>
           <div className="hero-actions">
@@ -74,7 +74,7 @@ export default function Home() {
         </div>
         <div>
           <dt>Raised by live tokens</dt>
-          <dd className="mono">{launches ? `${eth(raised, 2)} ETH` : "—"}</dd>
+          <dd className="mono">{launches ? `${eth(raised, 2)} HYPE` : "—"}</dd>
         </div>
         <div>
           <dt>Bids placed</dt>
@@ -103,7 +103,7 @@ export default function Home() {
         {!DEPLOYED ? (
           <div className="empty">Sigil isn&rsquo;t deployed on this network yet.</div>
         ) : error && !launches ? (
-          <div className="empty">Couldn&rsquo;t reach Robinhood Chain. Retrying…</div>
+          <div className="empty">Couldn&rsquo;t reach Elysium. Retrying…</div>
         ) : !launches ? (
           <div className="grid">
             {[0, 1, 2].map((i) => (

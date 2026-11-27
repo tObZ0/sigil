@@ -60,7 +60,7 @@ function load() {
       confirmations: int("CONFIRMATIONS", 3),
     },
     relayer: {
-      /** Sigil's float on Robinhood Chain: funds every ZEC bid. */
+      /** Sigil's float on Elysium: funds every ZEC bid. */
       get hotKey(): Hex {
         // Wallets export keys with or without the 0x; viem needs it.
         const k = str("HOT_WALLET_KEY");
@@ -70,17 +70,18 @@ function load() {
       get orderSeed(): Hex {
         return str("ORDER_KEY_SEED") as Hex;
       },
-      /** ETH the hot wallet always keeps for its own gas. */
-      reserve: eth("HOT_WALLET_RESERVE_ETH", "0.002"),
+      /** HYPE the hot wallet always keeps for its own gas. */
+      // Defaults sized for HYPE at about $65 and Elysium gas at ~0.5 gwei.
+      reserve: eth("HOT_WALLET_RESERVE_ETH", "0.05"),
       /** Gas money each bidding wallet gets for seal, reveal, claim and delivery. */
-      bidderGas: eth("BIDDER_GAS_ETH", "0.0006"),
-      /** ETH sent with the tokens so the bidder can move or sell them. */
-      drip: eth("GAS_DRIP_ETH", "0.0003"),
+      bidderGas: eth("BIDDER_GAS_ETH", "0.01"),
+      /** HYPE sent with the tokens so the bidder can move or sell them. */
+      drip: eth("GAS_DRIP_ETH", "0.005"),
     },
     orders: {
       feeBps: int("ZEC_FEE_BPS", 100),
-      minBid: eth("MIN_BID_ETH", "0.002"),
-      maxBid: eth("MAX_BID_ETH", "2"),
+      minBid: eth("MIN_BID_ETH", "0.05"),
+      maxBid: eth("MAX_BID_ETH", "50"),
       maxZat: zec("MAX_ZEC", "100"),
       quoteMinutes: int("QUOTE_MINUTES", 30),
       /** Minutes a quote must leave before the seal breaks, so a late payment can still be sealed. */

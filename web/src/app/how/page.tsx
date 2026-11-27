@@ -26,12 +26,12 @@ export default function HowPage() {
       <div className="prose">
         <h2>1. The sealed window</h2>
         <p>
-          A bid goes on-chain as a hash, <code>keccak256(launch, your wallet, amount, secret)</code>, plus ETH to back it. The
+          A bid goes on-chain as a hash, <code>keccak256(launch, your wallet, amount, secret)</code>, plus HYPE to back it. The
           hash says nothing about the amount. Because the hash includes your wallet, nobody can copy your sealed bid.
         </p>
         <p>
-          The ETH you send is visible, so Sigil lets you add <b>cover</b>: extra ETH on top of your real bid. A 1 ETH bid
-          with 100% cover looks exactly like a 2 ETH bid until you reveal. Cover is refunded the moment you reveal.
+          The HYPE you send is visible, so Sigil lets you add <b>cover</b>: extra HYPE on top of your real bid. A 1 HYPE bid
+          with 100% cover looks exactly like a 2 HYPE bid until you reveal. Cover is refunded the moment you reveal.
         </p>
         <p>One sealed bid per wallet, per launch.</p>
 
@@ -53,7 +53,7 @@ export default function HowPage() {
           gets <code>bid ÷ total raised × 500M</code> tokens. That&rsquo;s the same price per token for everybody: the
           first bid and the last, the whale and the minnow.
         </p>
-        <p>If the revealed total is under the creator&rsquo;s minimum raise, the launch is returned: every bidder claims all of their ETH back.</p>
+        <p>If the revealed total is under the creator&rsquo;s minimum raise, the launch is returned: every bidder claims all of their HYPE back.</p>
 
         <h2>4. A pool that can&rsquo;t be pulled</h2>
         <p>
@@ -62,7 +62,7 @@ export default function HowPage() {
           liquidity: it&rsquo;s locked forever. Of the other 500M tokens, as many as the pool needs go into it, and the rest
           are burned.
         </p>
-        <p>Trades pay a 1% fee in ETH, split between the creator and the platform.</p>
+        <p>Trades pay a 1% fee in HYPE, split between the creator and the platform.</p>
 
         <h2>What it doesn&rsquo;t hide</h2>
         <ul>
@@ -105,7 +105,7 @@ export default function HowPage() {
               </tr>
               <tr>
                 <td>Minimum raise</td>
-                <td className="r">set by the creator, at least 0.01 ETH</td>
+                <td className="r">set by the creator, at least 0.25 HYPE</td>
               </tr>
               <tr>
                 <td>Contract</td>
